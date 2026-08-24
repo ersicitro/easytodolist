@@ -1,8 +1,6 @@
-# 待办 · TodoBar
+# 待办 · easytodolist
 
 一个 macOS 菜单栏常驻的极简待办应用。原生 Swift + SwiftUI/AppKit 编写，零第三方依赖，单个 `.app` 不到 1MB。
-
-> A minimal menu-bar todo app for macOS, written in pure Swift (SwiftUI + AppKit), no third-party dependencies.
 
 <p align="center">
   <img src="docs/screenshot-light.png" width="340" alt="浅色界面">
@@ -27,15 +25,17 @@ macOS 13 及以上（在 macOS 26 上开发验证）。
 
 ## 安装
 
-下载并解压本项目，然后在「终端」App（启动台 → 「其他」文件夹里）里进入项目文件夹：先输入 `cd `（末尾留一个空格），再把项目文件夹直接拖到终端窗口里自动补全路径，按回车。然后运行：
+- 下载并解压本项目
+- 打开「终端」App（command+空格，搜索“terminal”）
+- 输入 `cd `（末尾留一个空格），把项目文件夹直接拖到终端窗口里自动补全路径，按回车
+- 再输入：
 
 ```bash
 ./install.sh
 ```
 
-脚本会自动编译，把「待办」装进你的「应用程序」并启动。之后它常驻在屏幕顶部菜单栏，点图标就能展开面板。
+脚本会自动编译，完成安装。之后它将常驻在屏幕顶部菜单栏，点图标就能展开面板。
 
-> 首次运行时，如果系统弹窗提示安装「命令行开发者工具」，点「安装」等它装完（苹果官方组件，不需要完整 Xcode），再重新运行上面的命令即可。
 
 ## 许可证
 
