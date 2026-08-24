@@ -1,0 +1,16 @@
+# 构建产物
+dist/
+.build-check/
+.preview/
+**/.build/
+*.app
+
+# macOS
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+
+# 图标原图的临时拖入副本（Resources/icon-source.png 才是仓库内的源）
+done-image-*.png
