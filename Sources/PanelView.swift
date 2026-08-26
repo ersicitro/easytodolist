@@ -203,14 +203,13 @@ private struct TodoRow: View {
                     .padding(.top, 2)
                     .onExitCommand { editing = false }
             } else {
-                Text(item.title)
+                Text(styledTitle(p))
                     .font(.uiItem)
                     .fontWeight(.regular)
-                    .foregroundColor(item.done ? p.textFaint : p.text)
-                    .strikethrough(item.done, pattern: .solid, color: p.textDim)
                     .lineSpacing(3)
                     .padding(.top, 2)
                     .fixedSize(horizontal: false, vertical: true)
+                    .id(item.done)
             }
             Spacer(minLength: 4)
         }
@@ -236,6 +235,17 @@ private struct TodoRow: View {
                 of: [UTType.text],
                 delegate: TodoReorderDelegate(targetID: item.id, store: store, draggingID: $draggingID)
             )
+    }
+
+    /// 置灰与划线直接写进 AttributedString：用 foregroundColor / strikethrough 修饰符按条件切换时，
+    /// 文案未变的 Text 有时会沿用缓存的旧样式，出现「勾已打上但仍是黑字、没有划线」
+    private func styledTitle(_ p: Palette) -> AttributedString {
+        var s = AttributedString(item.title)
+        s.foregroundColor = item.done ? p.textFaint : p.text
+        if item.done {
+            s.strikethroughStyle = Text.LineStyle(pattern: .solid, color: p.textDim)
+        }
+        return s
     }
 
     private func commit() {
